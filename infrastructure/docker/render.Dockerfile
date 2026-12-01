@@ -10,7 +10,7 @@ RUN npx ng build --configuration production
 
 # Imagen oficial con Gradle 9.4.1 (la versión del wrapper) y Java 21: no descarga Gradle en cada build, así una
 # caída de services.gradle.org no frena el despliegue.
-FROM gradle:9.4.1-jdk21 AS api
+FROM gradle:9.9.2-jdk21 AS api
 WORKDIR /app
 ENV GRADLE_OPTS="-Dorg.gradle.jvmargs=-Xmx1g"
 COPY backend/settings.gradle.kts backend/build.gradle.kts ./
