@@ -19,7 +19,7 @@ RUN gradle dependencies --no-daemon -q > /dev/null
 COPY backend/src src
 RUN gradle bootJar --no-daemon -x test
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 RUN groupadd --system app && useradd --system --gid app --home /app app
 WORKDIR /app
 COPY --from=api --chown=app:app /app/build/libs/app.jar app.jar
